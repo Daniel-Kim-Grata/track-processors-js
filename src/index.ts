@@ -132,12 +132,12 @@ export class BackgroundProcessorWrapper extends ProcessorWrapper<BackgroundOptio
  * @example
  * const camTrack = currentRoom.localParticipant.getTrackPublication(Track.Source.Camera)!.track as LocalVideoTrack;
  * const processor = BackgroundProcessor({ mode: 'background-blur', blurRadius: 10 });
- * camTrack.setProcessor(processor);
+ * await camTrack.setProcessor(processor);
  *
  * // Change to background image:
- * processor.switchToVirtualBackground('path/to/image.png');
+ * await processor.switchTo({ mode: 'virtual-background', imagePath: 'path/to/image.png' });
  * // Change back to background blur:
- * processor.switchToBackgroundBlur(10);
+ * await processor.switchTo({ mode: 'background-blur', blurRadius: 10 });
  */
 export const BackgroundProcessor = (
   options: BackgroundProcessorOptions,
